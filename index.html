@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Futuristic Temperature Converter</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #001f3f, #004080);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", sans-serif;
+            color: #fff;
+        }
+
+        .container {
+            width: 350px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 0 20px #00ccff;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00eaff;
+        }
+
+        input, select {
+            width: 85%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        button {
+            width: 90%;
+            padding: 12px;
+            border: none;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: #00eaff;
+            color: #00334d;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00bcd4;
+            box-shadow: 0 0 15px #00eaff;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 1.5;
+            text-shadow: 0 0 8px #00eaff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Temperature Converter</h2>
+
+        <input type="number" id="value" placeholder="Enter temperature">
+        
+        <select id="unit">
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+        </select>
+
+        <button onclick="convert()">Convert</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function convert() {
+            let value = parseFloat(document.getElementById("value").value);
+            let unit = document.getElementById("unit").value;
+
+            let c, f, k;
+
+            if (unit === "C") {
+                c = value;
+                f = (value * 9/5) + 32;
+                k = value + 273.15;
+            } 
+            else if (unit === "F") {
+                c = (value - 32) * 5/9;
+                f = value;
+                k = c + 273.15;
+            } 
+            else if (unit === "K") {
+                c = value - 273.15;
+                k = value;
+                f = (c * 9/5) + 32;
+            }
+
+            document.getElementById("result").innerHTML =
+                `Celsius: ${c.toFixed(2)} °C<br>
+                 Fahrenheit: ${f.toFixed(2)} °F<br>
+                 Kelvin: ${k.toFixed(2)} K`;
+        }
+    </script>
+
+</body>
+</html>
